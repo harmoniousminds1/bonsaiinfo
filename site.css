@@ -1,0 +1,167 @@
+:root {
+  --paper: #f4efe6;
+  --ink: #2b2a24;
+  --muted: #5f5c51;
+  --rule: #d9d0bf;
+  --green: #354830;
+  --green-hover: #243a20;
+  --serif: Georgia, 'Times New Roman', serif;
+  --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+a:focus-visible {
+  outline: 3px solid #a14735;
+  outline-offset: 4px;
+}
+
+.site-header {
+  max-width: 1232px;
+  margin-inline: auto;
+  padding: 18px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.site-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--ink);
+  font: 1.55rem/1 var(--serif);
+  text-decoration: none;
+}
+
+.site-brand img { border-radius: 50%; }
+
+a.instagram {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 9px 18px;
+  border-radius: 9px;
+  background: var(--green);
+  color: #fffdf4;
+  font: 700 .94rem/1.35 var(--sans);
+  text-align: center;
+  text-decoration: none;
+}
+
+a.instagram:hover { background: var(--green-hover); }
+
+.home {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font: 1rem/1.55 var(--sans);
+}
+
+.home-main, .home-footer {
+  max-width: 1232px;
+  margin-inline: auto;
+  padding-inline: 28px;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, .86fr) minmax(0, 1.45fr);
+  align-items: center;
+  gap: clamp(28px, 5vw, 80px);
+  padding-block: clamp(36px, 6vw, 88px);
+}
+
+.hero h1 {
+  margin: 0;
+  font: 400 clamp(3.15rem, 7.5vw, 6.5rem)/.99 var(--serif);
+  letter-spacing: -.045em;
+}
+
+.hero h1 span {
+  display: block;
+  margin-top: 12px;
+  font-size: clamp(1.32rem, 2.4vw, 2.35rem);
+  letter-spacing: -.025em;
+  line-height: 1.18;
+}
+
+.hero p {
+  max-width: 31ch;
+  margin: 19px 0 23px;
+  color: var(--muted);
+  font-size: 1.0625rem;
+}
+
+a.instagram-primary {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  min-width: min(100%, 246px);
+  padding: 13px 18px;
+  text-align: left;
+}
+
+.instagram-primary span { font-size: .83rem; font-weight: 500; }
+
+.download-links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 13px; }
+.download-links a, .home-footer a { color: var(--green); text-underline-offset: .2em; }
+
+.hero-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  box-shadow: 0 12px 30px #221a151a;
+}
+
+.gallery { padding-block: 26px 46px; border-top: 1px solid var(--rule); }
+.gallery h2 { margin: 0 0 18px; font: 400 clamp(1.6rem, 3vw, 2.25rem)/1.15 var(--serif); }
+.gallery-grid { display: grid; gap: 16px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.gallery-grid img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--rule); }
+
+.home-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 32px;
+  padding-block: 18px 30px;
+  border-top: 1px solid var(--rule);
+  font-size: .9rem;
+  color: var(--muted);
+}
+
+.home-footer nav { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+
+.store-strip {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 1fr);
+  gap: 10px;
+  margin: 0 0 22px;
+}
+
+.store-strip-landscape {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
+.store-strip-portrait { position: relative; overflow: hidden; background: #ece5d7; border-radius: 10px; }
+.store-strip-portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+
+@media (max-width: 700px) {
+  .site-header, .home-main, .home-footer { padding-inline: 20px; }
+  .site-header { padding-block: 12px; }
+  .hero { grid-template-columns: 1fr; gap: 24px; padding-block: 30px 32px; }
+  .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+}
+
+@media (max-width: 360px) {
+  .site-header { padding-inline: 14px; }
+  .site-brand { font-size: 1.3rem; }
+  .site-brand img { width: 34px; height: 34px; }
+  a.instagram { padding-inline: 12px; }
+}
